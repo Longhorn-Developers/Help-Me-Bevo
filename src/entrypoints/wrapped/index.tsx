@@ -21,7 +21,7 @@ import Aurora from "@/components/Aurora";
 import { browser } from "wxt/browser";
 
 const WRAPPED_SEMESTER = "FALL_2026";
-const RECAP_TITLE = "Your school year, wrapped";
+const RECAP_TITLE = "Your semester, wrapped";
 
 const escapeHtml = (s: string) =>
   s.replace(
@@ -141,9 +141,9 @@ function Wrapped() {
       textAnimation: "fadeIn",
       text: "Before we begin:",
       subtitle: `
-        <span style="display:block;">This Wrapped covers the full <b>2026–2027 school year</b> (Fall 2026 and Spring 2027).</span>
+        <span style="display:block;">This Wrapped covers the <b>Fall 2026 semester</b>.</span>
         <span style="display:block;border-top:1px solid rgba(255,255,255,0.2);margin:10px 0;"></span>
-        <span style="display:block;">Some data may be missing or off if you installed the extension partway through the year.</span>
+        <span style="display:block;">Some data may be missing or off if you installed the extension partway through the semester.</span>
         <span style="display:block;border-top:1px solid rgba(255,255,255,0.2);margin:10px 0;"></span>
         <span style="display:block;">We do NOT store any of your data. All data is stored locally on your device and is not sent to us.</span>
         <span style="display:block;border-top:1px solid rgba(255,255,255,0.2);margin:10px 0;"></span>
@@ -217,7 +217,7 @@ function Wrapped() {
       id: 12,
       videoSrc: `${baseURL}/BlackOrangeRectangles.webm`,
       textAnimation: "slideUp",
-      text: "Thanks for using <b>Help Me Bevo</b> this school year!",
+      text: "Thanks for using <b>Help Me Bevo</b> this semester!",
       subtitle: `
         If you enjoyed Wrapped and the extension, please leave a review! 🧡
         <br /><br />
@@ -248,8 +248,8 @@ function Wrapped() {
       id: 14,
       videoSrc: `${baseURL}/DoubleHorizontalRibbons.webm`,
       textAnimation: "fadeIn",
-      text: "Have a great summer break!",
-      subtitle: `If you're returning next semester, see you in the fall! For those graduating, good luck with your future endeavors!<br /><br />
+      text: "Have a great winter break!",
+      subtitle: `If you're returning next semester, see you in the spring! For those graduating, good luck with your future endeavors!<br /><br />
         <a
           style="
             font-weight: bold;
@@ -351,7 +351,7 @@ function Wrapped() {
         const updated = [...prev];
         updated[2] = {
           ...updated[2],
-          text: `Every day was a fight this school year. You submitted the most assignments on <b>${busiestDayName}!</b>`,
+          text: `Every day was a fight this semester. You submitted the most assignments on <b>${busiestDayName}!</b>`,
           subtitle: getSubtitle("busiestDay", busiestDayIndex),
         };
         updated[3] = {
