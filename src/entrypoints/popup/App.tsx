@@ -8,7 +8,11 @@ import Idle1 from "@/assets/animations/bevo/idle/1.png";
 import Idle2 from "@/assets/animations/bevo/idle/2.png";
 import LHD from "@/assets/images/LHD.jpeg";
 import YikYak from "@/assets/images/YikYak.jpeg";
-import { SliderSetting, ToggleSetting } from "@/components/Setting";
+import {
+  FrequencySetting,
+  SliderSetting,
+  ToggleSetting,
+} from "@/components/Setting";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -36,6 +40,9 @@ function App() {
     other: true,
     themedAnims: true,
     volume: 50,
+    frequencyMode: "every" as storageItems.FrequencyMode,
+    frequencyEvery: 1,
+    frequencyChance: 50,
     "stats-assignments": 0,
     "stats-classroom": 0,
     "stats-discussions": 0,
@@ -94,8 +101,8 @@ function App() {
   }, []);
 
   const updateSetting = async (key: string, value: any) => {
-    await storageItems.setSetting(key, value);
     setSettings((prev) => ({ ...prev, [key]: value }));
+    await storageItems.setSetting(key, value);
     
     try {
       const [tab] = await browser.tabs.query({
@@ -118,8 +125,16 @@ function App() {
     }
   };
 
+  const updateFrequency = (
+    key: "frequencyMode" | "frequencyEvery",
+    value: storageItems.FrequencyMode | number,
+  ) => {
+    updateSetting(key, value);
+    storageItems.frequencyCount.setValue(0);
+  };
+
   return (
-    <div className={`relative w-96 bg-neutral-900 ${wrappedEnabled ? "h-100" : "h-87"}`}>
+    <div className="relative w-96 bg-neutral-900 pb-18">
       <Aurora
         colorStops={["#BF5700", "#5B2F0B", "#5E3F1C"]}
         blend={1}
@@ -359,6 +374,15 @@ function App() {
                 tooltip="Show the themed animation (like the oppontent slander edits) when you submit assignments.\n\nIf this is enabled and it's the default animation, there is no themed animation released at the moment."
                 checked={settings.themedAnims}
                 onChange={(checked) => updateSetting("themedAnims", checked)}
+              />
+              <FrequencySetting
+                name="Frequency"
+                mode={settings.frequencyMode}
+                every={settings.frequencyEvery}
+                chance={settings.frequencyChance}
+                onModeChange={(mode) => updateFrequency("frequencyMode", mode)}
+                onEveryChange={(every) => updateFrequency("frequencyEvery", every)}
+                onChanceChange={(chance) => updateSetting("frequencyChance", chance)}
               />
             </div>
           </div>

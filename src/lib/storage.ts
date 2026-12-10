@@ -43,6 +43,36 @@ export const volume = storage.defineItem<number>("local:volume", {
   fallback: 50,
 });
 
+export type FrequencyMode = "every" | "random";
+
+export const frequencyMode = storage.defineItem<FrequencyMode>(
+  "local:frequencyMode",
+  {
+    fallback: "every",
+  },
+);
+
+export const frequencyEvery = storage.defineItem<number>(
+  "local:frequencyEvery",
+  {
+    fallback: 1,
+  },
+);
+
+export const frequencyChance = storage.defineItem<number>(
+  "local:frequencyChance",
+  {
+    fallback: 50,
+  },
+);
+
+export const frequencyCount = storage.defineItem<number>(
+  "local:frequencyCount",
+  {
+    fallback: 0,
+  },
+);
+
 export const statsAssignments = storage.defineItem<number>(
   "local:stats-assignments",
   {
@@ -169,6 +199,9 @@ export async function getAllSettings() {
     playingVal,
     personalStatsVal,
     wrappedPopupVisibleVal,
+    frequencyModeVal,
+    frequencyEveryVal,
+    frequencyChanceVal,
   ] = await Promise.all([
     enabled.getValue(),
     assignmentName.getValue(),
@@ -191,6 +224,9 @@ export async function getAllSettings() {
     playing.getValue(),
     personalStats.getValue(),
     wrappedPopupVisible_F26.getValue(),
+    frequencyMode.getValue(),
+    frequencyEvery.getValue(),
+    frequencyChance.getValue(),
   ]);
 
   return {
@@ -215,6 +251,9 @@ export async function getAllSettings() {
     playing: playingVal,
     personalStats: personalStatsVal,
     wrappedPopupVisible_F26: wrappedPopupVisibleVal,
+    frequencyMode: frequencyModeVal,
+    frequencyEvery: frequencyEveryVal,
+    frequencyChance: frequencyChanceVal,
   };
 }
 
@@ -283,6 +322,15 @@ export async function setSetting(key: string, value: any) {
     case "wrappedPopupVisible_F26":
       await wrappedPopupVisible_F26.setValue(value);
       break;
+    case "frequencyMode":
+      await frequencyMode.setValue(value);
+      break;
+    case "frequencyEvery":
+      await frequencyEvery.setValue(value);
+      break;
+    case "frequencyChance":
+      await frequencyChance.setValue(value);
+      break;
   }
 }
 
@@ -308,4 +356,8 @@ export const storageItems = {
   playing,
   personalStats,
   wrappedPopupVisible_F26,
+  frequencyMode,
+  frequencyEvery,
+  frequencyChance,
+  frequencyCount,
 };

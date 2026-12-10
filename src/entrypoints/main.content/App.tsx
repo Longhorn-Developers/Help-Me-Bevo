@@ -176,6 +176,46 @@ export default function App({ ctx }: AppProps) {
     if (type === "classroom" && !settings.classroom) return;
     if (type === "other" && !settings.other) return;
 
+    const show = await shouldShowAnimation();
+    if (show) await startAnimation(type);
+
+    if (!skipAnalytics) {
+      logStatistics(type);
+      if (show) sendAnalytic("bevo");
+      sendAnalytic(type);
+
+      const newStats = { ...stats };
+      newStats.total++;
+      newStats[type as keyof typeof stats]++;
+      setStats(newStats);
+
+      await storage.setSetting("stats-total", newStats.total);
+      await storage.setSetting(
+        `stats-${type}`,
+        newStats[type as keyof typeof stats],
+      );
+    }
+  };
+
+  const shouldShowAnimation = async () => {
+    try {
+      const [mode, every, chance, count] = await Promise.all([
+        storage.frequencyMode.getValue(),
+        storage.frequencyEvery.getValue(),
+        storage.frequencyChance.getValue(),
+        storage.frequencyCount.getValue(),
+      ]);
+      if (mode === "random") return Math.random() * 100 < chance;
+
+      const show = count + 1 >= every;
+      await storage.frequencyCount.setValue(show ? 0 : count + 1);
+      return show;
+    } catch {
+      return true;
+    }
+  };
+
+  const startAnimation = async (type: ButtonType) => {
     const assignmentName = getAssignmentName(type);
     let videoUrl = fullVideoURL;
     let displayAssignmentName = assignmentName;
@@ -209,23 +249,6 @@ export default function App({ ctx }: AppProps) {
     const playingStateData = [Date.now() / 1000, true, type];
 
     await storage.setSetting("playing", playingStateData);
-
-    if (!skipAnalytics) {
-      logStatistics(type);
-      sendAnalytic("bevo");
-      sendAnalytic(type);
-
-      const newStats = { ...stats };
-      newStats.total++;
-      newStats[type as keyof typeof stats]++;
-      setStats(newStats);
-
-      await storage.setSetting("stats-total", newStats.total);
-      await storage.setSetting(
-        `stats-${type}`,
-        newStats[type as keyof typeof stats],
-      );
-    }
   };
 
   const handleVideoEnd = async () => {
